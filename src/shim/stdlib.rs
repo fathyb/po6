@@ -1,8 +1,8 @@
-use std::{
+use ::core::{
     ffi::{c_char, c_double, c_int, c_long, c_longlong, CStr},
-    process,
     str::FromStr,
 };
+use std::process;
 
 #[no_mangle]
 pub extern "C" fn po6_rt_abort() {

@@ -1,3 +1,7 @@
+use alloc::{
+    format,
+    string::{String, ToString},
+};
 use std::{
     env,
     fmt::Write as FmtWrite,
@@ -21,8 +25,15 @@ macro_rules! include_shim {
         ]
     }
 }
-
+#[derive(Default)]
+#[non_exhaustive]
+pub struct Opts {
+    pub no_std: bool,
+}
 pub fn build() -> io::Result<impl Iterator<Item = String>> {
+    return build_with(&Opts::default());
+}
+pub fn build_with(opts: &Opts) -> io::Result<impl Iterator<Item = String>> {
     let crate_name = env::var("CARGO_PKG_NAME").unwrap().replace("-", "_");
     let shim_name = format!("po6_rt_{crate_name}_");
     let mut source = String::new();
@@ -37,7 +48,21 @@ pub fn build() -> io::Result<impl Iterator<Item = String>> {
         }
     ) {
         let name = name.replace(".rs", "");
-        let shim_source = shim_source.replace("po6_rt_", &shim_name);
+        let mut shim_source = shim_source.replace("po6_rt_", &shim_name);
+
+        if opts.no_std {
+            shim_source = shim_source.replace(
+                "use std::process;",
+                "mod process{{
+                fn abort() -> !{{
+                    return exit(1);
+                }}
+                fn exit(status: c_int) -> !{{
+                    return panic!(\"exit {status}\");
+                }}
+            }}",
+            );
+        }
 
         writeln!(source, "mod {name} {{ \n {shim_source} \n }}").unwrap();
     }

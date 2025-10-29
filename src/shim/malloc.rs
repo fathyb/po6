@@ -1,7 +1,5 @@
-use std::{
-    alloc::{alloc, dealloc, realloc, Layout},
-    ffi::c_void,
-};
+use ::alloc::alloc::{alloc, dealloc, realloc, Layout};
+use ::core::ffi::c_void;
 
 #[no_mangle]
 pub extern "C" fn po6_rt_malloc(size: usize) -> *mut c_void {

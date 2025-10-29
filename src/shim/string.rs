@@ -1,4 +1,4 @@
-use std::{
+use ::core::{
     cmp::Ordering,
     ffi::{c_int, c_void},
 };
