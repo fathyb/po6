@@ -1,4 +1,4 @@
-use std::ffi::{c_char, c_int, CStr};
+use ::core::ffi::{c_char, c_int, CStr};
 
 #[no_mangle]
 pub unsafe extern "C" fn po6_rt_assert_fail(expr: *const c_char, file: *const c_char, line: c_int) {

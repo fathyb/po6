@@ -12,3 +12,9 @@ resolver = "2"
 members = [
     "examples/dav1d",
 ]
+
+[features]
+default=["build"]
+build=["std"]
+std=["alloc"]
+alloc=[]
